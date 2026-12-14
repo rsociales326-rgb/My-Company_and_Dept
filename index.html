@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department &amp; Company Speaking | Teacher Verónica Hermida</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & FULL GRAY CANVAS
+       Paño de fondo gris uniforme en toda la aplicación (#D1D5DB / #9CA3AF)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #CBD5E1;       /* Fondo gris principal de toda la pantalla */
+      --bg-canvas-deep: #94A3B8;  /* Borde sutil y contraste */
+      --bg-card: #F1F5F9;         /* Tarjetas en gris claro suave (sin blancos puros encandilantes) */
+      --bg-card-inner: #E2E8F0;   /* Bloques internos gris medio */
+      --bg-input: #F8FAFC;
+
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+
+      /* Acentos visuales suaves */
+      --accent-blue: #1D4ED8;
+      --accent-blue-bg: #DBEAFE;
+      --accent-blue-border: #93C5FD;
+
+      --accent-green: #15803D;
+      --accent-green-bg: #DCFCE7;
+      --accent-green-border: #86EFAC;
+
+      --accent-amber: #B45309;
+      --accent-amber-bg: #FEF3C7;
+      --accent-amber-border: #FCD34D;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(circle at top center, #DCE3EC 0%, #CBD5E1 55%, #B8C4D4 100%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       TOP HEADER BAR
+       ========================================================================== */
+    .top-header {
+      background-color: rgba(241, 245, 249, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--bg-canvas-deep);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-handle {
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .activity-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-card-inner);
+      border: 1px solid var(--bg-canvas-deep);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & NAVIGATION TABS
+       ========================================================================== */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 2px solid var(--bg-canvas-deep);
+      background: var(--bg-card-inner);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       SHARED BUTTONS & CARDS
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--bg-canvas-deep);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-inner);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #1E40AF;
+    }
+
+    .btn-green {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .btn-green:hover {
+      background: #166534;
+    }
+
+    /* ==========================================================================
+       TAB 1: VERB RECAP WITH VISUAL BANNER
+       ========================================================================== */
+    .hero-visual-strip {
+      position: relative;
+      height: 150px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid var(--bg-canvas-deep);
+    }
+
+    .hero-visual-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.45) 60%, rgba(15, 23, 42, 0.15) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 26px;
+      color: #FFFFFF;
+    }
+
+    .hero-overlay h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-overlay p {
+      font-size: 0.96rem;
+      color: #E2E8F0;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .bank-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 6px;
+    }
+
+    .bank-chip {
+      appearance: none;
+      background: var(--bg-input);
+      border: 1px solid var(--bg-canvas-deep);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .bank-chip:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      background: var(--accent-blue-bg);
+    }
+
+    .sentences-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sentence-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--bg-canvas-deep);
+      background: var(--bg-input);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sentence-row.is-correct {
+      background: var(--accent-green-bg);
+      border-color: var(--accent-green-border);
+    }
+
+    .sentence-row.is-incorrect {
+      background: var(--accent-amber-bg);
+      border-color: var(--accent-amber-border);
+    }
+
+    .sentence-num {
+      font-weight: 800;
+      color: var(--text-muted);
+      min-width: 22px;
+    }
+
+    .sentence-text {
+      flex: 1;
+      color: var(--text-primary);
+    }
+
+    .verb-select {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: var(--accent-blue-bg);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      margin: 0 4px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .feedback-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .feedback-tag.ok {
+      background: #FFFFFF;
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green-border);
+    }
+
+    .feedback-tag.try {
+      background: #FFFFFF;
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    .recap-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--bg-canvas-deep);
+    }
+
+    .score-message {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       TAB 2: STUDENT-FRIENDLY VISUAL STEP-BY-STEP INTERFACE
+       ========================================================================== */
+    .student-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .student-banner h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .student-banner p {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .step-progress-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-step-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card-inner);
+      color: var(--text-secondary);
+      border: 1px solid var(--bg-canvas-deep);
+    }
+
+    /* Step Header */
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .step-number-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(29, 78, 216, 0.3);
+    }
+
+    .step-heading-text h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .step-heading-text p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* Visual Department Photo Grid */
+    .dept-visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 14px;
+    }
+
+    .dept-photo-card {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-input);
+      border: 2px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+    }
+
+    .dept-photo-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dept-photo-card.selected {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-bg);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22);
+    }
+
+    .dept-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      background: #94A3B8;
+      overflow: hidden;
+    }
+
+    .dept-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .dept-photo-card:hover .dept-photo-wrap img {
+      transform: scale(1.04);
+    }
+
+    .selected-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      display: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .dept-photo-card.selected .selected-badge {
+      display: inline-block;
+    }
+
+    .dept-card-body {
+      padding: 10px 12px;
+    }
+
+    .dept-card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .dept-card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Step 2: Visual Context + 3 Guided Idea Cards */
+    .step2-showcase {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 20px;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .showcase-photo-box {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      min-height: 190px;
+      border: 1px solid var(--bg-canvas-deep);
+    }
+
+    .showcase-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.88));
+      color: #FFFFFF;
+      padding: 24px 14px 12px;
+    }
+
+    .showcase-caption strong {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .showcase-caption span {
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+
+    .guided-prompts-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .prompt-note-card {
+      background: var(--bg-input);
+      border: 1px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .prompt-question {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-tag {
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .note-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 9px 12px;
+      border: 1px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .note-input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    /* Step 3: Speak Out Loud Card (Summary + Sentence Starters) */
+    .speak-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .starters-box, .my-cue-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .box-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .starter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .starter-list li {
+      background: var(--bg-input);
+      border: 1px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .starter-list li strong {
+      color: var(--accent-blue);
+    }
+
+    .cue-preview-box {
+      background: var(--bg-input);
+      border: 1px solid var(--bg-canvas-deep);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cue-line {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--bg-canvas-deep);
+    }
+
+    .cue-line:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cue-line span.cue-key {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      display: block;
+    }
+
+    .cue-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.92rem;
+    }
+
+    .step-footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .step2-showcase {
+        grid-template-columns: 1fr;
+      }
+      .speak-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        Teacher Verónica Hermida <span class="brand-handle">| @verotraduceok</span>
+      </div>
+      <div class="activity-badge">Student Worksheet • Company &amp; Department</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- NAVIGATION TABS -->
+    <nav class="tabs-bar" aria-label="Activity sections">
+      <button type="button" class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">
+        Part 1: Practice Verbs
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">
+        Part 2: Talk About Your Department
+      </button>
+    </nav>
+
+    <!-- ======================================================================
+         TAB 1: PRACTICE VERBS (WARM-UP)
+         ====================================================================== -->
+    <section id="panel-1" class="tab-panel active">
+      <div class="card">
+        <!-- Photorealistic Context Header -->
+        <div class="hero-visual-strip">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
+            alt="Diverse team working together in a modern office"
+          />
+          <div class="hero-overlay">
+            <h1>Part 1: Company Action Verbs</h1>
+            <p>Click a verb to listen, then choose the best word to complete each sentence.</p>
+          </div>
+        </div>
+
+        <!-- Word Bank with Audio -->
+        <div class="word-bank" id="word-bank">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 6 Interactive Sentences -->
+        <div class="sentences-list" id="sentences-container">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Actions -->
+        <div class="recap-actions">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-green" onclick="checkRecapAnswers()">Check Answers</button>
+            <button type="button" class="btn" onclick="resetRecapAnswers()">Reset</button>
+          </div>
+          <div class="score-message" id="recap-feedback-msg"></div>
+          <button type="button" class="btn btn-primary" onclick="switchTab(2)">Go to Part 2 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: STUDENT STEP-BY-STEP SPEAKING GUIDE
+         ====================================================================== -->
+    <section id="panel-2" class="tab-panel">
+      <!-- Clear Student Welcome Banner -->
+      <div class="student-banner">
+        <div>
+          <h2>Talk About Your Department</h2>
+          <p>Follow the 3 simple steps below to organize your ideas and share what your team does.</p>
+        </div>
+        <div class="step-progress-pills">
+          <span class="mini-step-pill">1. Choose Area</span>
+          <span class="mini-step-pill">2. Write Keywords</span>
+          <span class="mini-step-pill">3. Speak Out Loud</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: VISUAL DEPARTMENT SELECTOR -->
+      <div class="card">
+        <div class="step-header">
+          <div class="step-number-circle">1</div>
+          <div class="step-heading-text">
+            <h3>Choose Your Department</h3>
+            <p>Click the photo card that best matches your area at work.</p>
+          </div>
+        </div>
+
+        <div class="dept-visual-grid" id="dept-visual-grid">
+          <!-- Populated by JS with photorealistic cards -->
+        </div>
+      </div>
+
+      <!-- STEP 2: ANSWER 3 SIMPLE QUESTIONS WITH KEYWORDS -->
+      <div class="card" id="step-2-card">
+        <div class="step-header">
+          <div class="step-number-circle">2</div>
+          <div class="step-heading-text">
+            <h3>Write Short Keywords (Not Full Sentences)</h3>
+            <p>Answer the 3 questions about your selected department using 2–5 words per box.</p>
+          </div>
+        </div>
+
+        <div class="step2-showcase">
+          <!-- Selected Department Photorealistic Card -->
+          <div class="showcase-photo-box">
+            <img id="selected-dept-img" src="" alt="Department workspace" />
+            <div class="showcase-caption">
+              <strong id="selected-dept-title">Sales</strong>
+              <span id="selected-dept-desc">Clients, deals &amp; revenue</span>
+            </div>
+          </div>
+
+          <!-- 3 Guided Question + Input Pairs -->
+          <div class="guided-prompts-col" id="guided-prompts-col">
+            <!-- Populated dynamically by JS when department changes -->
+          </div>
+        </div>
+
+        <div class="step-footer-actions">
+          <button type="button" class="btn" onclick="clearStudentNotes()">Clear My Notes</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: SPEAK USING YOUR CUE CARD & STARTERS -->
+      <div class="card">
+        <div class="step-header">
+          <div class="step-number-circle">3</div>
+          <div class="step-heading-text">
+            <h3>Share With the Class</h3>
+            <p>Use the sentence starters on the left and your keyword card on the right to speak naturally.</p>
+          </div>
+        </div>
+
+        <div class="speak-card-grid">
+          <!-- Helpful Sentence Starters -->
+          <div class="starters-box">
+            <span class="box-label">Useful Sentence Starters</span>
+            <ul class="starter-list">
+              <li>"Hi, I'm <strong>[Name]</strong> and I work in <strong>[Department]</strong>."</li>
+              <li>"In my team, we <strong>provide / develop / sell</strong>..."</li>
+              <li>"We work closely with <strong>[clients / suppliers / teams]</strong>."</li>
+              <li>"Every month, our department <strong>produces / exports / buys</strong>..."</li>
+            </ul>
+          </div>
+
+          <!-- Live Student Cue Card Preview -->
+          <div class="my-cue-card">
+            <span class="box-label">My Speaking Cue Card</span>
+            <div class="cue-preview-box" id="cue-preview-box">
+              <!-- Populated live as student types in Step 2 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       DATA: VERBS & RECAP SENTENCES (TAB 1)
+       ========================================================================== */
+    const RECAP_VERBS = ["produce", "employ", "export", "develop", "buy", "provide", "sell"];
+
+    const RECAP_SENTENCES = [
+      {
+        id: 1,
+        before: "Our company",
+        after: "high-quality solutions for local and international clients.",
+        accepted: ["provides", "produces"],
+        options: ["provides", "produces", "employs", "buys"]
+      },
+      {
+        id: 2,
+        before: "We",
+        after: "over 500 professionals across three regional offices.",
+        accepted: ["employ"],
+        options: ["export", "employ", "develop", "sell"]
+      },
+      {
+        id: 3,
+        before: "Our R&D team works hard to",
+        after: "new products every year.",
+        accepted: ["develop"],
+        options: ["buy", "employ", "develop", "export"]
+      },
+      {
+        id: 4,
+        before: "We",
+        after: "raw materials and specialized software from trusted suppliers.",
+        accepted: ["buy"],
+        options: ["sell", "buy", "export", "employ"]
+      },
+      {
+        id: 5,
+        before: "Every month, we",
+        after: "our goods to partners in North America and Europe.",
+        accepted: ["export"],
+        options: ["employ", "buy", "export", "develop"]
+      },
+      {
+        id: 6,
+        before: "Our commercial team works directly with distributors who",
+        after: "our products to final customers.",
+        accepted: ["sell"],
+        options: ["sell", "employ", "develop", "buy"]
+      }
+    ];
+
+    /* ==========================================================================
+       DATA: PHOTOREALISTIC DEPARTMENTS & STUDENT QUESTIONS (TAB 2)
+       ========================================================================== */
+    const DEPARTMENTS = [
+      {
+        id: "sales",
+        name: "Sales",
+        subtitle: "Clients & commercial deals",
+        image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
+        prompts: [
+          {
+            question: "Who are your main clients or markets?",
+            placeholder: "Keywords: B2B companies, Latin America, retail stores"
+          },
+          {
+            question: "What products or services do you sell?",
+            placeholder: "Keywords: cloud software, industrial equipment"
+          },
+          {
+            question: "What solutions do you provide to customers?",
+            placeholder: "Keywords: product demos, custom quotes, fast delivery"
+          }
+        ]
+      },
+      {
+        id: "operations",
+        name: "Operations & Logistics",
+        subtitle: "Production & supply chain",
+        image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+        prompts: [
+          {
+            question: "What does your area produce or manage?",
+            placeholder: "Keywords: packaged goods, warehouse orders, shipping"
+          },
+          {
+            question: "What materials or services do you buy?",
+            placeholder: "Keywords: raw materials, transport, packaging"
+          },
+          {
+            question: "Where do you export or send products?",
+            placeholder: "Keywords: USA, Europe, local distributors"
+          }
+        ]
+      },
+      {
+        id: "hr",
+        name: "Human Resources",
+        subtitle: "People, hiring & training",
+        image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
+        prompts: [
+          {
+            question: "How many people does your company employ?",
+            placeholder: "Keywords: 120 employees, 3 offices"
+          },
+          {
+            question: "What training or programs do you develop?",
+            placeholder: "Keywords: onboarding, leadership workshops"
+          },
+          {
+            question: "What support do you provide to staff?",
+            placeholder: "Keywords: benefits, payroll help, recruitment"
+          }
+        ]
+      },
+      {
+        id: "finance",
+        name: "Finance & Accounting",
+        subtitle: "Budgets, costs & reports",
+        image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
+        prompts: [
+          {
+            question: "What reports or data do you provide?",
+            placeholder: "Keywords: monthly budgets, tax reports, forecasts"
+          },
+          {
+            question: "What tools or services does your team buy?",
+            placeholder: "Keywords: accounting software, audit services"
+          },
+          {
+            question: "How many people does your team employ?",
+            placeholder: "Keywords: 8 analysts, 2 managers"
+          }
+        ]
+      },
+      {
+        id: "it",
+        name: "IT & Systems",
+        subtitle: "Software, networks & support",
+        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+        prompts: [
+          {
+            question: "What systems or apps do you develop?",
+            placeholder: "Keywords: internal portals, mobile apps, databases"
+          },
+          {
+            question: "What hardware or licenses do you buy?",
+            placeholder: "Keywords: laptops, cloud servers, security tools"
+          },
+          {
+            question: "What technical help do you provide?",
+            placeholder: "Keywords: helpdesk support, cybersecurity"
+          }
+        ]
+      },
+      {
+        id: "marketing",
+        name: "Marketing",
+        subtitle: "Brand, campaigns & social media",
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80",
+        prompts: [
+          {
+            question: "What campaigns or content do you develop?",
+            placeholder: "Keywords: social media ads, events, product launches"
+          },
+          {
+            question: "Which markets do you help the company sell to?",
+            placeholder: "Keywords: young professionals, international buyers"
+          },
+          {
+            question: "What information do you provide to Sales?",
+            placeholder: "Keywords: new leads, market research"
+          }
+        ]
+      },
+      {
+        id: "rd",
+        name: "R&D / Product",
+        subtitle: "Innovation & design",
+        image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
+        prompts: [
+          {
+            question: "What new products or features do you develop?",
+            placeholder: "Keywords: eco-friendly packaging, smart sensors"
+          },
+          {
+            question: "How do you improve what the company produces?",
+            placeholder: "Keywords: faster prototypes, quality testing"
+          },
+          {
+            question: "What prototypes or specs do you provide?",
+            placeholder: "Keywords: technical designs, test results"
+          }
+        ]
+      },
+      {
+        id: "support",
+        name: "Customer Service",
+        subtitle: "Client care & after-sales",
+        image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80",
+        prompts: [
+          {
+            question: "What assistance do you provide to clients?",
+            placeholder: "Keywords: phone support, order tracking, returns"
+          },
+          {
+            question: "Which products that you sell need the most help?",
+            placeholder: "Keywords: enterprise plans, hardware setup"
+          },
+          {
+            question: "What guides or FAQs do you develop?",
+            placeholder: "Keywords: video tutorials, help center articles"
+          }
+        ]
+      },
+      {
+        id: "other",
+        name: "Other Area",
+        subtitle: "Management, Legal or Admin",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+        prompts: [
+          {
+            question: "What is your department and main role?",
+            placeholder: "Keywords: Legal advisor, Office admin, Project lead"
+          },
+          {
+            question: "What do you provide, develop, or buy at work?",
+            placeholder: "Keywords: contracts, office supplies, reports"
+          },
+          {
+            question: "What does your company produce, sell, or export?",
+            placeholder: "Keywords: financial services, food products"
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       STATE & INITIALIZATION
+       ========================================================================== */
+    let selectedDeptId = "sales";
+    let studentNotes = ["", "", ""];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderWordBank();
+      renderRecapSentences();
+      renderDepartmentCards();
+      selectDepartment("sales");
+    });
+
+    function switchTab(tabNumber) {
+      document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx + 1 === tabNumber);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel, idx) => {
+        panel.classList.toggle("active", idx + 1 === tabNumber);
+      });
+    }
+
+    /* ==========================================================================
+       TAB 1: WORD BANK WITH AUDIO & SENTENCES
+       ========================================================================== */
+    function renderWordBank() {
+      const bank = document.getElementById("word-bank");
+      bank.innerHTML = `<span class="bank-label">Click to listen:</span>` + RECAP_VERBS.map(verb => `
+        <button type="button" class="bank-chip" onclick="speakVerb('${verb}')" title="Listen to pronunciation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span>${verb}</span>
+        </button>
+      `).join("");
+    }
+
+    function speakVerb(word) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = "en-US";
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function renderRecapSentences() {
+      const container = document.getElementById("sentences-container");
+      container.innerHTML = RECAP_SENTENCES.map((item, index) => {
+        const optsHtml = item.options
+          .map(opt => `<option value="${opt}">${opt}</option>`)
+          .join("");
+        return `
+          <div class="sentence-row" id="sentence-row-${item.id}">
+            <span class="sentence-num">${index + 1}.</span>
+            <div class="sentence-text">
+              ${item.before}
+              <select class="verb-select" id="select-${item.id}" aria-label="Verb ${index + 1}">
+                <option value="">— choose verb —</option>
+                ${optsHtml}
+              </select>
+              ${item.after}
+            </div>
+            <span class="feedback-tag" id="fb-${item.id}" style="display:none;"></span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkRecapAnswers() {
+      let correctCount = 0;
+      RECAP_SENTENCES.forEach(item => {
+        const selectEl = document.getElementById(`select-${item.id}`);
+        const rowEl = document.getElementById(`sentence-row-${item.id}`);
+        const fbEl = document.getElementById(`fb-${item.id}`);
+        const val = selectEl.value.trim().toLowerCase();
+
+        rowEl.classList.remove("is-correct", "is-incorrect");
+        fbEl.style.display = "inline-block";
+
+        if (item.accepted.includes(val)) {
+          correctCount++;
+          rowEl.classList.add("is-correct");
+          fbEl.className = "feedback-tag ok";
+          fbEl.textContent = "✓ Correct";
+        } else {
+          rowEl.classList.add("is-incorrect");
+          fbEl.className = "feedback-tag try";
+          fbEl.textContent = "Try again";
+        }
+      });
+
+      const msgEl = document.getElementById("recap-feedback-msg");
+      msgEl.style.color = correctCount === RECAP_SENTENCES.length ? "var(--accent-green)" : "var(--accent-amber)";
+      msgEl.textContent = `Score: ${correctCount} / ${RECAP_SENTENCES.length}`;
+    }
+
+    function resetRecapAnswers() {
+      RECAP_SENTENCES.forEach(item => {
+        const selectEl = document.getElementById(`select-${item.id}`);
+        const rowEl = document.getElementById(`sentence-row-${item.id}`);
+        const fbEl = document.getElementById(`fb-${item.id}`);
+        selectEl.value = "";
+        rowEl.classList.remove("is-correct", "is-incorrect");
+        fbEl.style.display = "none";
+      });
+      document.getElementById("recap-feedback-msg").textContent = "";
+    }
+
+    /* ==========================================================================
+       TAB 2: VISUAL DEPARTMENT CARDS & LIVE CUE CARD
+       ========================================================================== */
+    function renderDepartmentCards() {
+      const grid = document.getElementById("dept-visual-grid");
+      grid.innerHTML = DEPARTMENTS.map(dept => `
+        <button type="button" class="dept-photo-card" id="dept-card-${dept.id}" onclick="selectDepartment('${dept.id}')">
+          <div class="dept-photo-wrap">
+            <img src="${dept.image}" alt="${dept.name}" loading="lazy" />
+            <span class="selected-badge">✓ Selected</span>
+          </div>
+          <div class="dept-card-body">
+            <span class="dept-card-title">${dept.name}</span>
+            <span class="dept-card-sub">${dept.subtitle}</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function selectDepartment(deptId) {
+      selectedDeptId = deptId;
+      const dept = DEPARTMENTS.find(d => d.id === deptId) || DEPARTMENTS[0];
+
+      // Update active card visual state
+      DEPARTMENTS.forEach(d => {
+        const card = document.getElementById(`dept-card-${d.id}`);
+        if (card) card.classList.toggle("selected", d.id === dept.id);
+      });
+
+      // Update Step 2 Showcase Image & Caption
+      const imgEl = document.getElementById("selected-dept-img");
+      imgEl.src = dept.image;
+      imgEl.alt = dept.name;
+      document.getElementById("selected-dept-title").textContent = dept.name;
+      document.getElementById("selected-dept-desc").textContent = dept.subtitle;
+
+      // Render the 3 tailored questions + keyword inputs
+      const promptsCol = document.getElementById("guided-prompts-col");
+      promptsCol.innerHTML = dept.prompts.map((item, idx) => `
+        <div class="prompt-note-card">
+          <label class="prompt-question" for="student-note-${idx}">
+            <span class="q-tag">Q${idx + 1}</span>
+            <span>${item.question}</span>
+          </label>
+          <input
+            type="text"
+            id="student-note-${idx}"
+            class="note-input"
+            value="${escapeAttr(studentNotes[idx] || "")}"
+            placeholder="${item.placeholder}"
+            oninput="updateStudentNote(${idx}, this.value)"
+          />
+        </div>
+      `).join("");
+
+      renderCueCard();
+    }
+
+    function updateStudentNote(index, value) {
+      studentNotes[index] = value;
+      renderCueCard();
+    }
+
+    function clearStudentNotes() {
+      studentNotes = ["", "", ""];
+      [0, 1, 2].forEach(idx => {
+        const input = document.getElementById(`student-note-${idx}`);
+        if (input) input.value = "";
+      });
+      renderCueCard();
+    }
+
+    function renderCueCard() {
+      const dept = DEPARTMENTS.find(d => d.id === selectedDeptId) || DEPARTMENTS[0];
+      const box = document.getElementById("cue-preview-box");
+
+      const hasAnyNote = studentNotes.some(n => n.trim().length > 0);
+
+      let html = `
+        <div class="cue-line">
+          <span class="cue-key">My Department</span>
+          <strong>${escapeHtml(dept.name)}</strong> (${escapeHtml(dept.subtitle)})
+        </div>
+      `;
+
+      if (!hasAnyNote) {
+        html += `<p class="cue-empty">Type your keywords in Step 2 above—they will appear here automatically so you can read them easily when you speak.</p>`;
+      } else {
+        dept.prompts.forEach((p, idx) => {
+          const val = (studentNotes[idx] || "").trim();
+          if (val) {
+            html += `
+              <div class="cue-line">
+                <span class="cue-key">${escapeHtml(p.question)}</span>
+                ${escapeHtml(val)}
+              </div>
+            `;
+          }
+        });
+      }
+
+      box.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
